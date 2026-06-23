@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Shiprocket × Havells — Checkout & Growth Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#EDEDEE;color:#111;-webkit-font-smoothing:antialiased;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+:root{
+  --cream:#FAFAF8;
+  --tc:#D8232A;
+  --tc-l:#FBE3E2;
+  --tc-d:#8E1015;
+  --dark:#111111;
+  --mid:#1C1C1C;
+  --sage:#4A5C4D;
+  --gray:#6B6B6B;
+  --border:#E5DCDC;
+  --green:#15803D;
+  --gl:#DCFCE7;
+  --purple:#14315C;
+  --purple-l:#E7ECF3;
+}
+
+.wrap{max-width:720px;margin:28px auto;background:var(--cream);border-radius:16px;overflow:hidden;box-shadow:0 8px 52px rgba(0,0,0,.14);}
+
+/* ── TABS ── */
+.tab-nav{position:sticky;top:0;z-index:100;background:var(--dark);display:grid;grid-template-columns:repeat(4,1fr);}
+.tab-btn{padding:13px 4px;font-size:9.5px;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.38);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;font-family:'Inter',sans-serif;line-height:1.3;}
+.tab-btn.active{color:var(--tc);border-bottom-color:var(--tc);}
+.tab-btn:hover:not(.active){color:rgba(255,255,255,.65);}
+.panel{display:none;}.panel.active{display:block;}
+
+/* ── SHARED ── */
+.sec{padding:34px 44px;}
+.sec.warm{background:#F5EFE8;}
+.sec.dark{background:var(--dark);}
+.sec.mid{background:var(--mid);}
+.sec.cream{background:var(--cream);}
+.stag{font-size:10px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:var(--tc);margin-bottom:8px;}
+.stag.w{color:rgba(255,255,255,.45);}
+.stitle{font-size:20px;font-weight:700;color:var(--dark);letter-spacing:-.4px;margin-bottom:5px;line-height:1.2;}
+.stitle.w{color:#fff;}
+.ssub{font-size:13px;color:var(--gray);line-height:1.7;margin-bottom:16px;}
+.ssub.w{color:rgba(255,255,255,.46);}
+.dv{height:1px;background:var(--border);}
+
+/* ── HERO ── */
+.hero{position:relative;background:var(--dark);overflow:hidden;}
+.hero-img{width:100%;height:230px;object-fit:cover;object-position:center 25%;opacity:.3;display:block;}
+.hero-over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 44px 32px;}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:5px 13px;border-radius:100px;margin-bottom:12px;width:fit-content;}
+.pill svg{width:13px;height:13px;fill:#fff;}
+.pill-t{font-size:11px;font-weight:600;color:#fff;} .pill-t span{color:var(--tc);}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--tc);margin-bottom:9px;}
+.hero-h{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:#fff;line-height:1.07;letter-spacing:-.6px;margin-bottom:10px;}
+.hero-h em{font-style:normal;color:var(--tc);}
+.hero-sub{font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.7;max-width:480px;}
+
+/* ── MOAT STRIP ── */
+.moat{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);}
+.mi{padding:14px 8px;text-align:center;background:rgba(255,255,255,.02);}
+.mn{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--tc);line-height:1;letter-spacing:-.3px;}
+.ml{font-size:9px;color:rgba(255,255,255,.33);margin-top:3px;line-height:1.3;}
+
+/* ── IMPACT STRIP ── */
+.imp-strip{background:var(--tc);padding:18px 44px;display:grid;grid-template-columns:repeat(4,1fr);}
+.is-i{text-align:center;padding:0 6px;}
+.is-n{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:#fff;line-height:1;}
+.is-l{font-size:9.5px;color:rgba(255,255,255,.72);margin-top:3px;line-height:1.3;}
+
+/* ── FLYWHEEL ── */
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;}
+.fw-step{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px;display:flex;gap:11px;}
+.fw-num{width:24px;height:24px;min-width:24px;border-radius:50%;background:var(--tc);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.fw-t{font-size:12px;font-weight:600;color:#fff;margin-bottom:2px;}
+.fw-s{font-size:11px;color:rgba(255,255,255,.38);}
+
+/* ── BRANDS ── */
+.bag-row{display:flex;gap:9px;flex-wrap:wrap;}
+.bb{height:44px;padding:0 12px;background:#fff;border:1.5px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.bb img{max-height:26px;max-width:80px;object-fit:contain;}
+.bb.dark-bg{background:#111;padding:5px 11px;}
+.bb span{font-size:10px;font-weight:600;color:#444;}
+
+/* ── PAIN CARDS ── */
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.pain{background:#fff;border:1.5px solid #F5C8B0;border-radius:10px;padding:14px;}
+.pain-n{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tc);margin-bottom:5px;}
+.pain-t{font-size:13px;font-weight:600;color:#111;margin-bottom:3px;}
+.pain-d{font-size:11.5px;color:#555;line-height:1.5;}
+.pain-fix{font-size:11px;font-weight:600;color:var(--purple);margin-top:6px;}
+
+/* ── PRODUCT CARDS ── */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.pc{background:#fff;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;}
+.pc-bar{height:3px;}
+.pc-body{padding:14px;}
+.pc-icon{font-size:20px;margin-bottom:7px;}
+.pc-name{font-size:13px;font-weight:700;color:#111;margin-bottom:3px;}
+.pc-tag{font-size:10.5px;color:var(--tc);font-weight:500;margin-bottom:6px;}
+.pc-desc{font-size:11.5px;color:#444;line-height:1.55;margin-bottom:8px;}
+.pc-imps{display:flex;flex-wrap:wrap;gap:4px;}
+.imp{background:var(--dark);color:var(--tc);font-size:9.5px;font-weight:600;padding:3px 8px;border-radius:100px;}
+/* full-width product */
+.pc.full{grid-column:1/-1;display:flex;}
+.pc.full .pc-bar{width:3px;height:auto;flex-shrink:0;}
+.pc.full .pc-body{flex:1;}
+
+/* ── WIDGET FRAMES ── */
+.wf{border-radius:10px;overflow:hidden;margin:10px 0;border:1.5px solid var(--border);}
+.wf-bar{background:var(--dark);padding:8px 14px;font-size:10px;font-weight:600;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:7px;letter-spacing:.4px;}
+.wf-bar::before{content:'';width:7px;height:7px;min-width:7px;border-radius:50%;background:var(--tc);}
+.wf img{width:100%;display:block;}
+
+/* ── VS BOXES ── */
+.vs-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.vsb{border-radius:10px;padding:15px;}
+.vsb.us{background:var(--tc-l);border:1.5px solid #E8C4B0;}
+.vsb.them{background:#F5F5F5;border:1.5px solid #DDD;}
+.vsb-h{font-size:11px;font-weight:700;color:#111;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.vsl{display:flex;flex-direction:column;gap:6px;}
+.vsi{font-size:11.5px;color:#333;display:flex;gap:6px;line-height:1.45;}
+.us .vsi::before{content:"✓";font-weight:700;color:var(--green);flex-shrink:0;}
+.them .vsi::before{content:"✗";font-weight:700;color:#9CA3AF;flex-shrink:0;}
+
+/* ── ENGAGE BLOCK ── */
+.eb{background:var(--mid);border-radius:11px;padding:18px 20px;margin:12px 0;}
+.eb-title{font-size:12.5px;font-weight:700;color:var(--tc);margin-bottom:10px;}
+.eb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.eb-i{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:7px;padding:10px 11px;}
+.eb-t{font-size:11.5px;font-weight:600;color:#fff;margin-bottom:3px;}
+.eb-d{font-size:10.5px;color:rgba(255,255,255,.44);line-height:1.45;}
+
+/* ── IMPACT CARDS ── */
+.ic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.ic{background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:14px;text-align:center;position:relative;overflow:hidden;}
+.ic::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--tc);}
+.ic-n{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--tc);letter-spacing:-.4px;line-height:1;}
+.ic-l{font-size:11px;font-weight:600;color:#111;margin-top:4px;}
+.ic-s{font-size:10px;color:#888;margin-top:2px;line-height:1.3;}
+
+/* ── PROJECTION TABLE ── */
+.proj{background:var(--dark);border-radius:11px;padding:20px 22px;margin:14px 0;}
+.proj-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.proj-row:last-child{border-bottom:none;}
+.proj-m{font-size:11.5px;color:rgba(255,255,255,.45);min-width:130px;}
+.proj-b{font-size:12px;color:rgba(255,255,255,.28);min-width:80px;}
+.proj-ar{color:var(--tc);font-size:12px;margin:0 4px;}
+.proj-a{font-size:15px;font-weight:700;color:var(--tc);}
+.proj-d{font-size:10.5px;color:rgba(255,255,255,.24);margin-left:auto;text-align:right;max-width:170px;line-height:1.3;}
+
+/* ── GMV CALC ── */
+.gmv{background:var(--tc-l);border:1.5px solid #E8C4B0;border-radius:10px;padding:18px;margin-top:14px;}
+.gmv-t{font-size:13px;font-weight:700;color:var(--tc-d);margin-bottom:10px;}
+.gmv-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(196,98,45,.12);}
+.gmv-row:last-child{border-bottom:none;padding-top:10px;}
+.gmv-l{font-size:12px;color:#555;}
+.gmv-v{font-size:12.5px;font-weight:700;color:var(--tc-d);}
+.gmv-total{font-size:17px;font-weight:800;color:var(--dark);}
+
+/* ── CASE STUDIES ── */
+.cc-card{background:#fff;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;}
+.cc-hdr{background:var(--dark);padding:12px 17px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.cc-brand{font-size:14px;font-weight:700;color:#fff;}
+.cc-sub{font-size:10px;color:rgba(255,255,255,.3);margin-top:1px;}
+.cc-cat{font-size:10px;padding:3px 9px;background:rgba(196,98,45,.14);color:var(--tc);border-radius:100px;font-weight:600;white-space:nowrap;flex-shrink:0;}
+.cc-body{padding:13px 17px;}
+.pu{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.pu-tag{font-size:10px;font-weight:600;padding:3px 9px;background:var(--tc);color:#fff;border-radius:100px;}
+.co-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;}
+.co{background:var(--tc-l);border-radius:7px;padding:8px 10px;}
+.co-l{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--tc);margin-bottom:2px;opacity:.7;}
+.co-t{font-size:11px;color:#333;line-height:1.4;}
+.cm-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.cm{background:var(--dark);border-radius:6px;padding:9px 5px;text-align:center;}
+.cm-n{font-size:14px;font-weight:700;color:var(--tc);}
+.cm-l{font-size:8.5px;color:rgba(255,255,255,.3);margin-top:1px;line-height:1.2;}
+
+/* ── COMMERCIALS ── */
+.comm-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.ccc{background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:13px;text-align:center;}
+.ccc-n{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark);}
+.ccc-l{font-size:11px;font-weight:600;color:#111;margin-top:3px;}
+.ccc-s{font-size:10px;color:#888;margin-top:2px;}
+.ccc.hl{background:var(--gl);border-color:#BBF7D0;}
+.ccc.hl .ccc-n{color:var(--green);}
+
+/* ── SIGNATURE ── */
+.sig-bg{background:var(--dark);padding:32px 44px;border-top:3px solid var(--tc);}
+.sig{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:20px;max-width:380px;}
+.sig-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:2px;}
+.sig-role{font-size:11px;color:rgba(255,255,255,.36);margin-bottom:11px;}
+.sig-line{font-size:12px;color:rgba(255,255,255,.66);display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.sig-line a{color:var(--tc);}
+
+/* ── UTILITY ── */
+.ok{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:11px 14px;margin:10px 0;font-size:12px;color:#166534;line-height:1.55;}
+.warn{background:var(--tc-l);border:1px solid #E8C4B0;border-radius:8px;padding:11px 14px;margin:10px 0;font-size:12px;color:var(--tc-d);line-height:1.55;}
+.note{background:var(--purple-l);border:1px solid #C4B5FD;border-radius:8px;padding:11px 14px;margin:10px 0;font-size:12px;color:#3730A3;line-height:1.55;}
+
+.lbb{height:56px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 10px;}
+.lbb img{max-height:28px;max-width:100%;object-fit:contain;}
+.lbb-fb{font-size:10px;font-weight:700;color:#333;text-align:center;line-height:1.25;}
+
+@media(max-width:580px){
+  .lbb{height:50px;}
+  .wrap{margin:0;border-radius:0;}
+  .sec,.sig-bg{padding-left:22px;padding-right:22px;}
+  .moat,.imp-strip,.pain-grid,.pg,.fw-grid,.ic-grid,.comm-g,.vs-g,.eb-grid{grid-template-columns:1fr 1fr;}
+  .pc.full{flex-direction:column;}
+  .pc.full .pc-bar{width:100%;height:3px;}
+  .co-row,.cm-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== TAB NAV ===== -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('universe',this)">01 · Shiprocket Universe</button>
+  <button class="tab-btn" onclick="showTab('products',this)">02 · MarTech Solutions</button>
+  <button class="tab-btn" onclick="showTab('agent',this)">03 · AI Shopping Agent</button>
+  <button class="tab-btn" onclick="showTab('impact',this)">04 · Fit, Proof & Contact</button>
+</div>
+
+<!-- ================================================================
+     TAB 1 — SHIPROCKET UNIVERSE
+================================================================ -->
+<div id="tab-universe" class="panel active">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-over">
+    <div class="pill">
+      <svg viewBox="0 0 24 24"><path d="M12 2L4 7v10l8 5 8-5V7L12 2zm0 2.4L18.4 8 12 11.6 5.6 8 12 4.4zM5 9.5l6.5 3.9v7.2L5 16.6V9.5zm8.5 11.1v-7.2L20 9.5v7.1l-6.5 3.9z"/></svg>
+      <span class="pill-t">Shiprocket <span>MarTech</span></span>
+    </div>
+    <div class="eyebrow">Prepared for Havells &mdash; not yet a customer conversation &middot; June 2026</div>
+    <h1 class="hero-h">A few observations on<br><em>havells.com</em>, and where we might help.</h1>
+    <p class="hero-sub">We haven't connected with your team yet, so this is built from what's publicly visible on the site today. The intent is to start a conversation, not to claim we already know your business &mdash; happy to be corrected on any of this.</p>
+  </div>
+</div>
+
+<!-- MOAT -->
+<div class="moat" style="background:var(--dark);">
+  <div class="mi"><div class="mn">4 Lakh+</div><div class="ml">Brand network</div></div>
+  <div class="mi"><div class="mn">400M+</div><div class="ml">Verified buyer addresses</div></div>
+  <div class="mi"><div class="mn">7 Lakh+</div><div class="ml">Shipments every single day</div></div>
+  <div class="mi"><div class="mn">620M+</div><div class="ml">Transactions powering the RTO &amp; risk models</div></div>
+</div>
+
+<!-- IMPACT STRIP -->
+<div class="imp-strip">
+  <div class="is-i"><div class="is-n">30–40%</div><div class="is-l">Fewer cancellations reported<br>by brands using Pay After Delivery</div></div>
+  <div class="is-i"><div class="is-n">95%</div><div class="is-l">EDD prediction<br>accuracy</div></div>
+  <div class="is-i"><div class="is-n">50%+</div><div class="is-l">Anonymous traffic identified<br>via Engage 360, on average</div></div>
+  <div class="is-i"><div class="is-n">Up to 45%</div><div class="is-l">RTO reduction reported with<br>the full Engage 360 RTO suite</div></div>
+</div>
+
+<!-- HOW THE PIECES CONNECT -->
+<div class="sec dark">
+  <div class="stag w">How the Different Products Connect</div>
+  <h2 class="stitle w">Acquisition, payments, delivery, and retention &mdash; one shared data layer.</h2>
+  <p class="ssub w" style="margin-bottom:12px;">These products are usually adopted independently and added on over time. The reason they tend to reinforce each other is simple: a delivered order, a returned order, or an identified visitor all feed the same underlying customer and logistics data, so each product gets a little smarter as the others are switched on.</p>
+  <div class="fw-grid">
+    <div class="fw-step"><div class="fw-num">1</div><div><div class="fw-t">Acquire</div><div class="fw-s">Shiprocket Ads, using delivered-order signals rather than clicks alone</div></div></div>
+    <div class="fw-step"><div class="fw-num">2</div><div><div class="fw-t">Guide the Purchase</div><div class="fw-s">An AI shopping agent helps buyers pick the right product before they reach checkout</div></div></div>
+    <div class="fw-step"><div class="fw-num">3</div><div><div class="fw-t">Offer Flexible Payment</div><div class="fw-s">Pay After Delivery and Snapmint reduce upfront-payment hesitation</div></div></div>
+    <div class="fw-step"><div class="fw-num">4</div><div><div class="fw-t">Deliver Reliably</div><div class="fw-s">Courier selection and NDR intelligence reduce failed deliveries</div></div></div>
+    <div class="fw-step"><div class="fw-num">5</div><div><div class="fw-t">Identify Visitors</div><div class="fw-s">Engage 360 matches anonymous traffic against a shared cookie network</div></div></div>
+    <div class="fw-step"><div class="fw-num">6</div><div><div class="fw-t">Re-engage on WhatsApp</div><div class="fw-s">Journeys triggered by real order and delivery events</div></div></div>
+    <div class="fw-step"><div class="fw-num">7</div><div><div class="fw-t">Reduce Risk on COD</div><div class="fw-s">Pre-shipment confirmation on orders flagged as high-risk</div></div></div>
+    <div class="fw-step"><div class="fw-num">8</div><div><div class="fw-t">Set Delivery Expectations</div><div class="fw-s">EDD on the product page, based on 42 courier partners</div></div></div>
+    <div class="fw-step"><div class="fw-num">9</div><div><div class="fw-t">Improve Margins</div><div class="fw-s">Lower RTO and a healthier payment mix, over time</div></div></div>
+  </div>
+</div>
+
+<!-- BRANDS POWERED BY SHIPROCKET -->
+<div class="sec warm">
+  <div class="stag">Brands Powered by Shiprocket</div>
+  <h2 class="stitle">4 lakh+ brands trust Shiprocket &mdash; from emerging D2C to national leaders.</h2>
+  <p class="ssub" style="margin-bottom:12px;">Across 25+ categories. Some of the brands already on the network are listed below for reference &mdash; this isn't a claim that any one of them is directly comparable to Havells.</p>
+  <div style="background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:18px;">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:9px;">
+      <div class="lbb"><div style="text-align:center;"><div style="font-family:Georgia,serif;font-weight:700;font-size:14px;color:#3A2A1A;">Ghar</div><div style="font-size:6.5px;letter-spacing:1px;color:#8A7560;margin-top:1px;">AYURVEDA · SCIENCE</div></div></div>
+      <div class="lbb"><div style="font-size:13px;font-weight:600;letter-spacing:2px;color:#111;">HIDESIGN</div></div>
+      <div class="lbb"><div style="font-family:Georgia,serif;font-size:15px;letter-spacing:3px;color:#111;">RENÉE</div></div>
+      <div class="lbb"><div style="font-size:13px;font-weight:800;color:#111;">Skullcandy<span style="font-size:10px;">.</span></div></div>
+      <div class="lbb"><div style="font-size:13px;font-weight:800;letter-spacing:1px;color:#111;">MUFTI</div></div>
+      <div class="lbb"><div style="background:#2B4FE0;color:#fff;border-radius:3px;padding:4px 10px;font-size:10px;font-weight:700;letter-spacing:.5px;text-align:center;">K &amp; Q<br><span style="font-size:7px;letter-spacing:1px;">KAY &amp; QUE</span></div></div>
+      <div class="lbb"><div style="font-size:12.5px;font-weight:800;letter-spacing:.5px;color:#111;">BLACKBERRYS</div></div>
+      <div class="lbb"><div style="font-family:Georgia,serif;font-style:italic;font-size:14px;font-weight:700;color:#E0218A;">Suroskie</div></div>
+      <div class="lbb"><div style="font-size:14px;font-weight:800;color:#2E7D32;">phitku<span style="font-size:7px;display:block;letter-spacing:1px;font-weight:600;">NATURAL &amp; PURE</span></div></div>
+      <div class="lbb"><div style="font-family:Georgia,serif;font-style:italic;font-size:14px;color:#1B5E20;">anveshan<span style="font-size:8px;">&reg;</span></div></div>
+      <div class="lbb"><div style="border:1.5px solid #111;padding:3px 8px;text-align:center;"><div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#111;">STUDD</div><div style="font-size:6px;letter-spacing:2px;color:#111;">MUFFYN</div></div></div>
+      <div class="lbb"><div style="font-size:12.5px;font-weight:800;letter-spacing:1.5px;color:#111;">INNOVIST</div></div>
+      <div class="lbb"><div style="text-align:center;"><div style="font-family:'Brush Script MT',cursive;font-size:17px;color:#111;">Nykd</div><div style="font-size:7px;letter-spacing:1px;color:#555;">BY NYKAA</div></div></div>
+      <div class="lbb"><div style="font-size:10.5px;font-weight:800;letter-spacing:.5px;color:#111;">WHAT THE FLEX<span style="font-size:7px;">&reg;</span></div></div>
+      <div class="lbb"><div style="font-family:Georgia,serif;font-size:15px;font-weight:700;letter-spacing:3px;color:#111;">GANT</div></div>
+      <div class="lbb"><div style="text-align:center;"><div style="font-size:11px;font-weight:800;letter-spacing:.5px;color:#A8761E;">SHESHA</div><div style="font-size:7px;letter-spacing:1px;color:#A8761E;">AYURVEDA</div></div></div>
+      <div class="lbb"><div style="font-family:'Brush Script MT',cursive;font-size:14px;color:#2E7D32;">Banaraswala</div></div>
+      <div class="lbb"><div style="font-size:13px;font-weight:800;letter-spacing:.5px;color:#111;">Fixderma<span style="font-size:8px;">&reg;</span></div></div>
+      <div class="lbb"><div style="border:1px solid #111;padding:3px 9px;text-align:center;line-height:1.15;"><div style="font-size:8px;letter-spacing:1px;color:#111;">THE</div><div style="font-size:9px;font-weight:700;letter-spacing:1px;color:#111;">HOUSE</div><div style="font-size:8px;letter-spacing:1px;color:#111;">OF RARE</div></div></div>
+      <div class="lbb"><div style="text-align:center;"><div style="font-family:Georgia,serif;font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#111;">MOHANLAL SONS</div><div style="font-size:6.5px;letter-spacing:1px;color:#777;">SINCE 1881</div></div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-universe -->
+<!-- ================================================================
+     TAB 2 — MARTECH SOLUTIONS
+================================================================ -->
+<div id="tab-products" class="panel">
+
+<!-- HAVELLS CONTEXT -->
+<div class="sec warm">
+  <div class="stag">A Note Before the Specifics</div>
+  <h2 class="stitle">This is an outside-in read of havells.com, not an audit.</h2>
+  <p class="ssub">We haven't connected with your team yet, so everything below is a hypothesis to validate on a call, not a confirmed finding. We also noticed havells.com runs on a custom-built checkout &mdash; Shiprocket's full checkout product is built for Shopify, WooCommerce, and similar platforms, so it isn't a fit here, and we're not pitching it. What follows instead is a broader set of MarTech products &mdash; payment, delivery, engagement, and AI assistance &mdash; that integrate at the API or widget level, independent of the checkout itself.</p>
+  <div class="pain-grid">
+    <div class="pain">
+      <div class="pain-n">Observation 01</div>
+      <div class="pain-t">No deferred or instalment payment option visible</div>
+      <div class="pain-d">On a higher-ticket appliance, the choice today looks binary &mdash; pay the full amount upfront, or fall back to COD. A middle path, where payment is confirmed but not collected until delivery, or split across instalments, tends to help on exactly this kind of order value.</div>
+      <div class="pain-fix">&rarr; Pay After Delivery and Snapmint BNPL</div>
+    </div>
+    <div class="pain">
+      <div class="pain-n">Observation 02</div>
+      <div class="pain-t">No guided buying assistance on technical products</div>
+      <div class="pain-d">Choosing between fan sizes, geyser capacities, or kitchen appliance variants involves some technical judgement that most shoppers don't have. Without an assistant to ask, some buyers likely guess, ask elsewhere, or abandon the decision.</div>
+      <div class="pain-fix">&rarr; AI Shopping Agent &mdash; covered in detail on the next page</div>
+    </div>
+    <div class="pain">
+      <div class="pain-n">Observation 03</div>
+      <div class="pain-t">No Estimated Delivery Date on the product page</div>
+      <div class="pain-d">For a fan, geyser, or mixer, a buyer often wants to know if it arrives this week or next before they decide. We didn't see an EDD anywhere on the product page &mdash; worth checking if that's already planned internally.</div>
+      <div class="pain-fix">&rarr; A lightweight EDD widget, independent of the checkout</div>
+    </div>
+    <div class="pain">
+      <div class="pain-n">Observation 04</div>
+      <div class="pain-t">Anonymous traffic may be going unidentified</div>
+      <div class="pain-d">A brand with Havells' reach typically has a large pool of visitors who research and compare without converting or sharing contact details. If there's no identification layer in place, that traffic can't easily be brought back at low cost.</div>
+      <div class="pain-fix">&rarr; Engage 360 anonymous identification</div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- PAYMENT LAYER -->
+<div class="sec">
+  <div class="stag">Payment &mdash; Pay After Delivery &amp; Snapmint</div>
+  <h2 class="stitle">A middle ground between full prepaid and plain COD.</h2>
+  <p class="ssub">Both work as payment-layer integrations and don't require touching the existing checkout build &mdash; well suited to a higher-ticket, COD-leaning category like appliances.</p>
+
+  <div class="pg">
+    <div class="pc">
+      <div class="pc-bar" style="background:var(--tc);"></div>
+      <div class="pc-body">
+        <div class="pc-icon">🤝</div>
+        <div class="pc-name">Pay After Delivery (PAD)</div>
+        <div class="pc-tag">UPI mandate at checkout, charged only after delivery</div>
+        <div class="pc-desc">A buyer hesitating on a higher-value appliance gets COD-level comfort, while a payment commitment is locked in upfront. PAD orders are typically treated with delivery priority, similar to prepaid, and tend to see meaningfully fewer cancellations than plain COD.</div>
+        <div class="pc-imps"><span class="imp">30–40% fewer cancellations</span></div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-bar" style="background:var(--purple);"></div>
+      <div class="pc-body">
+        <div class="pc-icon">💳</div>
+        <div class="pc-name">Snapmint &mdash; Buy Now, Pay Later</div>
+        <div class="pc-tag">Instalment payment for higher-AOV products</div>
+        <div class="pc-desc">For products at the upper end of the catalogue, splitting payment into monthly instalments can lift conversion without discounting. Eligibility is checked automatically, with no separate app download or checkout redesign needed.</div>
+        <div class="pc-imps"><span class="imp">No discounting required</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wf">
+    <div class="wf-bar">Both run as add-on payment options &mdash; the existing checkout, design, and other payment methods stay untouched</div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- ENGAGE 360 — FULL DEPTH -->
+<div class="sec warm">
+  <div class="stag">Engage 360 &mdash; A Closer Look</div>
+  <h2 class="stitle">One platform, three engines, working off the same customer data.</h2>
+  <p class="ssub">Engage 360 isn't a single feature &mdash; it's three connected engines, each useful independently. Worth understanding the shape of it before deciding which pieces are relevant to Havells.</p>
+
+  <div class="eb">
+    <div class="eb-title">The Three Engines</div>
+    <div class="eb-grid">
+      <div class="eb-i">
+        <div class="eb-t">Revenue Engine</div>
+        <div class="eb-d">WhatsApp journeys, cart recovery automation, personalised campaigns, and retention workflows &mdash; aimed at driving conversions and repeat purchase.</div>
+      </div>
+      <div class="eb-i">
+        <div class="eb-t">Operations Engine</div>
+        <div class="eb-d">Pre-shipment confirmations, RTO reduction workflows, COD verification, and post-order alerts &mdash; aimed at reducing losses and operational drag.</div>
+      </div>
+      <div class="eb-i">
+        <div class="eb-t">Support Engine</div>
+        <div class="eb-d">AI Assistant for instant answers, automated query handling, and real-time order status &mdash; covered in more depth on the next page.</div>
+      </div>
+      <div class="eb-i">
+        <div class="eb-t">Anonymous Identification</div>
+        <div class="eb-d">Matches anonymous visitors against an 80M+ cookie network (growing ~20% CAGR), identifying 50%+ of anonymous traffic on average, then re-engaging on WhatsApp at a fraction of paid retargeting cost.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg" style="margin-top:9px;">
+    <div class="pc">
+      <div class="pc-bar" style="background:var(--purple);"></div>
+      <div class="pc-body">
+        <div class="pc-icon">📣</div>
+        <div class="pc-name">Campaigns (Broadcast)</div>
+        <div class="pc-tag">One-time, brand-initiated distributions to defined segments</div>
+        <div class="pc-desc">Used for offers, launches, festive sales, and promotions. Across the platform, broadcast currently makes up about 52% of quarterly marketing messages sent.</div>
+        <div class="pc-imps"><span class="imp">100M+ msgs/quarter, platform-wide</span></div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-bar" style="background:var(--tc);"></div>
+      <div class="pc-body">
+        <div class="pc-icon">🔁</div>
+        <div class="pc-name">Journeys (Automation)</div>
+        <div class="pc-tag">Always-on flows triggered by user action or lifecycle stage</div>
+        <div class="pc-desc">Used for cart recovery, COD verification, repeat purchase nudges, and winback flows. The remaining ~48% of quarterly marketing volume runs as automation, alongside 3.75M+ quarterly utility messages (shipping updates, order confirmations).</div>
+        <div class="pc-imps"><span class="imp">~98% WhatsApp open rate, India avg.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- SHIPROCKET ADS & COMMERCE SIGNALS -->
+<div class="sec">
+  <div class="stag">Shiprocket Ads &amp; Commerce Signals &mdash; If Paid Media Is Relevant</div>
+  <h2 class="stitle">Targeting based on what people actually buy and keep, not just what they click.</h2>
+  <p class="ssub">This is less likely to be a priority if Havells already runs performance marketing in-house or through an agency &mdash; included here mainly because "commerce signals" is a meaningfully different data layer from standard pixel-based targeting, and may be worth a mention.</p>
+
+  <div class="pg">
+    <div class="pc">
+      <div class="pc-bar" style="background:var(--tc);"></div>
+      <div class="pc-body">
+        <div class="pc-icon">🎯</div>
+        <div class="pc-name">Ads Studio</div>
+        <div class="pc-tag">AI-generated creatives, UGC &amp; motion videos, multi-hook testing</div>
+        <div class="pc-desc">Produces and tests ad creative variants automatically, then routes spend toward what's converting. Reported creative benchmarks: 2.1% CTR, 4.3% CVR, 5.6x ROAS.</div>
+        <div class="pc-imps"><span class="imp">2.1% CTR</span><span class="imp">4.3% CVR</span><span class="imp">5.6x ROAS</span></div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-bar" style="background:var(--purple);"></div>
+      <div class="pc-body">
+        <div class="pc-icon">📡</div>
+        <div class="pc-name">Commerce Signals</div>
+        <div class="pc-tag">Delivered-order events, not just clicks, feeding the targeting model</div>
+        <div class="pc-desc">Audiences are built from repeat-buyer behaviour, COD-vs-prepaid intent, pincode-level delivery patterns, and post-delivery signals &mdash; with upsell suppression to avoid re-targeting someone who just bought the same product.</div>
+        <div class="pc-imps"><span class="imp">Delivered-order signals</span><span class="imp">Pincode intelligence</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">Whether this is worth pursuing depends entirely on whether Havells' current paid media setup already has this depth of signal &mdash; a question for the call, not something to assume either way.</div>
+</div>
+
+<div class="dv"></div>
+
+<!-- DELIVERY + RISK -->
+<div class="sec warm">
+  <div class="stag">Delivery &amp; Risk &mdash; Remaining Pieces of the Stack</div>
+  <h2 class="stitle">Smaller, independent integrations, each useful on its own.</h2>
+  <p class="ssub">None of these depend on each other or on changing the checkout.</p>
+
+  <div class="pg">
+    <div class="pc">
+      <div class="pc-bar" style="background:var(--sage);"></div>
+      <div class="pc-body">
+        <div class="pc-icon">📅</div>
+        <div class="pc-name">Estimated Delivery Date (EDD) Widget</div>
+        <div class="pc-tag">95% prediction accuracy</div>
+        <div class="pc-desc">A small script/API-based widget on the product page showing an expected delivery date by pincode. Brands using it report 12&ndash;22% improvement in product-page-to-checkout conversion and fewer "where is my order" queries.</div>
+        <div class="pc-imps"><span class="imp">12–22% ↑ PDP conversion</span></div>
+      </div>
+    </div>
+    <div class="pc">
+      <div class="pc-bar" style="background:#9A1610;"></div>
+      <div class="pc-body">
+        <div class="pc-icon">🛡️</div>
+        <div class="pc-name">COD Verification &amp; NDR Risk Profiling</div>
+        <div class="pc-tag">Built on 620M+ historical transaction outcomes</div>
+        <div class="pc-desc">Scores COD orders for return risk before dispatch, based on address quality, buyer history, and pincode patterns, with the option to require confirmation on flagged orders.</div>
+        <div class="pc-imps"><span class="imp">20–35% ↓ RTO reported</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">The next page goes deeper on one product specifically &mdash; an AI shopping agent for the website &mdash; since it's likely the most relevant single product for an appliance catalogue like Havells'.</div>
+</div>
+
+</div><!-- /tab-products -->
+<!-- ================================================================
+     TAB 3 — AI SHOPPING AGENT
+================================================================ -->
+<div id="tab-agent" class="panel">
+
+<div class="sec dark">
+  <div class="stag w">AI Shopping Agent</div>
+  <h2 class="stitle w">An assistant that helps someone choose the right appliance, not just answer FAQs.</h2>
+  <p class="ssub w">We understand something similar may already be live on Winston's site, which your team has referenced &mdash; we haven't looked at it directly, so this is a description of what Shiprocket's version does, for comparison rather than a direct claim about Winston's setup.</p>
+</div>
+
+<div class="sec">
+  <div class="stag">Why This Matters More for Appliances Than Most Categories</div>
+  <h2 class="stitle">Fans, geysers, and kitchen appliances involve a sizing or fit decision &mdash; not just a style choice.</h2>
+  <p class="ssub">A shopper comparing handbags or t-shirts is mostly choosing on look and price. A shopper comparing a 15L vs 25L geyser, or a 1200mm vs 900mm fan, is making a decision with a wrong-answer risk &mdash; the wrong capacity, wattage, or fitting is a real problem after installation. That's exactly the kind of question a trained AI agent is well suited to.</p>
+  <div class="eb">
+    <div class="eb-title">What the Agent Can Help With on a Site Like Havells'</div>
+    <div class="eb-grid">
+      <div class="eb-i">
+        <div class="eb-t">Capacity &amp; Sizing Guidance</div>
+        <div class="eb-d">"Which geyser capacity suits a family of four?" or "best fan size for a 120 sq ft room?" &mdash; answered against Havells' own catalogue, not generic web search results.</div>
+      </div>
+      <div class="eb-i">
+        <div class="eb-t">Spec Comparison</div>
+        <div class="eb-d">"What's the difference between this mixer and the next model up?" Side-by-side answers pulled from product data, without the shopper having to open multiple tabs.</div>
+      </div>
+      <div class="eb-i">
+        <div class="eb-t">Order &amp; Delivery Status</div>
+        <div class="eb-d">Connected to live logistics data, so "where is my order" gets an exact answer instead of a generic tracking link &mdash; reducing load on the support team.</div>
+      </div>
+      <div class="eb-i">
+        <div class="eb-t">Multi-Language Support</div>
+        <div class="eb-d">Appliance buyers come from across India, including smaller towns. The underlying AI Calling and Assistant products support 30+ languages, relevant for a national brand like Havells.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- HOW IT WORKS -->
+<div class="sec dark">
+  <div class="stag w">How It Typically Sits on the Site</div>
+  <h2 class="stitle w">A widget, not a redesign.</h2>
+  <div class="fw-grid">
+    <div class="fw-step"><div class="fw-num">1</div><div><div class="fw-t">Visitor Lands on a Product Page</div><div class="fw-s">The agent is available as a chat widget, without changing the page layout</div></div></div>
+    <div class="fw-step"><div class="fw-num">2</div><div><div class="fw-t">Asks a Sizing or Comparison Question</div><div class="fw-s">"Which geyser for a 2BHK?" or "is this fan noisy?"</div></div></div>
+    <div class="fw-step"><div class="fw-num">3</div><div><div class="fw-t">Agent Recommends a Specific SKU</div><div class="fw-s">Trained on Havells' own catalogue, not a generic answer</div></div></div>
+    <div class="fw-step"><div class="fw-num">4</div><div><div class="fw-t">Routes to Cart or Checkout</div><div class="fw-s">Within the existing site &mdash; no redirect to WhatsApp or another app</div></div></div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- REFERENCE CASE STUDY -->
+<div class="sec">
+  <div class="stag">A Reference Point &mdash; Different Category, Same Product</div>
+  <h2 class="stitle">Chicnutrix used the same AI Assistant for product guidance and support.</h2>
+  <p class="ssub">This is a health-and-wellness brand, not appliances &mdash; included here as the closest available proof point for "AI Assistant handling product guidance and queries at scale," not as a direct comparison.</p>
+  <div class="cc-card">
+    <div class="cc-hdr">
+      <div><div class="cc-brand">Chicnutrix</div><div class="cc-sub">AI Assistant drove ₹41K+ direct revenue and 6X ROAS in real-time conversations</div></div>
+      <span class="cc-cat">Health &amp; Wellness</span>
+    </div>
+    <div class="cc-body">
+      <div class="pu"><span class="pu-tag">AI Assistant</span><span class="pu-tag">Engage 360</span></div>
+      <div class="co-row">
+        <div class="co"><div class="co-l">Challenge</div><div class="co-t">High website drop-offs and limited support bandwidth during peak traffic periods</div></div>
+        <div class="co"><div class="co-l">Approach</div><div class="co-t">AI Assistant deployed to recommend products, answer queries, and convert visitors in real time</div></div>
+      </div>
+      <div class="cm-row">
+        <div class="cm"><div class="cm-n">₹41K+</div><div class="cm-l">Direct Revenue</div></div>
+        <div class="cm"><div class="cm-n">6X</div><div class="cm-l">Direct ROAS</div></div>
+        <div class="cm"><div class="cm-n">3K+</div><div class="cm-l">Queries Resolved</div></div>
+        <div class="cm"><div class="cm-n">24×7</div><div class="cm-l">Coverage</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ic-grid" style="margin-top:14px;">
+    <div class="ic"><div class="ic-n">60–70%</div><div class="ic-l">Support tickets deflected</div><div class="ic-s">Repetitive queries handled by AI</div></div>
+    <div class="ic"><div class="ic-n">80%</div><div class="ic-l">Faster first response</div><div class="ic-s">Vs. a human-only support queue</div></div>
+    <div class="ic"><div class="ic-n">24×7</div><div class="ic-l">Coverage</div><div class="ic-s">Including festive-season spikes</div></div>
+    <div class="ic"><div class="ic-n">30+</div><div class="ic-l">Languages supported</div><div class="ic-s">Relevant for a pan-India buyer base</div></div>
+  </div>
+
+  <div class="note">If it's useful, we can map this feature by feature against what's currently live on Winston, once we understand more about it &mdash; rather than guessing at the comparison here.</div>
+</div>
+
+</div><!-- /tab-agent -->
+<!-- ================================================================
+     TAB 4 — FIT, PROOF & CONTACT
+================================================================ -->
+<div id="tab-impact" class="panel">
+
+<div class="sec warm">
+  <div class="stag">Where This Fits, and Where It Doesn't</div>
+  <h2 class="stitle">An honest read on what's applicable here.</h2>
+  <p class="ssub">Rather than a generic comparison, here's a straightforward view of which Shiprocket products are realistic for a custom-built site like havells.com, and which aren't &mdash; based on what we currently understand.</p>
+  <div class="vs-g">
+    <div class="vsb us">
+      <div class="vsb-h">Likely a Fit</div>
+      <div class="vsl">
+        <div class="vsi"><strong>AI Shopping Agent</strong> &mdash; chat widget, no checkout dependency</div>
+        <div class="vsi"><strong>Pay After Delivery</strong> &mdash; payment-layer integration</div>
+        <div class="vsi"><strong>Snapmint BNPL</strong> &mdash; payment-method integration</div>
+        <div class="vsi"><strong>EDD widget</strong> &mdash; script/API on the product page</div>
+        <div class="vsi"><strong>Engage 360</strong> &mdash; anonymous ID, WhatsApp journeys &amp; campaigns</div>
+        <div class="vsi"><strong>COD risk profiling</strong> &mdash; works on order data, not checkout UI</div>
+        <div class="vsi"><strong>Shiprocket Ads &amp; Commerce Signals</strong> &mdash; only if relevant to current paid media setup</div>
+      </div>
+    </div>
+    <div class="vsb them">
+      <div class="vsb-h">Not Applicable Today</div>
+      <div class="vsl">
+        <div class="vsi">Full Shiprocket Checkout &mdash; built for Shopify, WooCommerce, and similar platforms</div>
+        <div class="vsi">A custom-built site would need a different integration approach, if one exists</div>
+        <div class="vsi">Worth revisiting only if Havells ever considers a platform migration</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+
+<!-- FINANCIAL IMPACT -->
+<div class="sec">
+  <div class="stag">Reference Ranges, Not a Havells-Specific Projection</div>
+  <h2 class="stitle">We don't have Havells' order volume, AOV, or RTO% yet.</h2>
+  <p class="ssub">Everything below is a Shiprocket-reported benchmark from other brands, not a projection for Havells specifically. Once we have real numbers from a call, we'd build an actual model instead of a range.</p>
+
+  <div class="proj">
+    <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;">Typical Before → After, Shiprocket-Reported Ranges</div>
+    <div class="proj-row">
+      <div class="proj-m">COD Cancellations</div>
+      <div class="proj-b">Baseline</div>
+      <div class="proj-ar">&rarr;</div>
+      <div class="proj-a">-30–40%</div>
+      <div class="proj-d">Pay After Delivery vs. plain COD</div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-m">PDP-to-Checkout CVR</div>
+      <div class="proj-b">No EDD today</div>
+      <div class="proj-ar">&rarr;</div>
+      <div class="proj-a">+12–22%</div>
+      <div class="proj-d">Live EDD at the product page</div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-m">Anonymous ID Rate</div>
+      <div class="proj-b">Unknown today</div>
+      <div class="proj-ar">&rarr;</div>
+      <div class="proj-a">~50%</div>
+      <div class="proj-d">Engage 360 platform average</div>
+    </div>
+    <div class="proj-row">
+      <div class="proj-m">RTO Rate</div>
+      <div class="proj-b">Category dependent</div>
+      <div class="proj-ar">&rarr;</div>
+      <div class="proj-a">-20–35%</div>
+      <div class="proj-d">COD risk profiling and pre-shipment checks</div>
+    </div>
+  </div>
+
+  <div class="note">Next step: if useful, share approximate monthly orders, AOV, and current COD share on a call &mdash; we can turn these ranges into an estimate specific to Havells instead of an industry average.</div>
+
+  <div class="ic-grid" style="margin-top:14px;">
+    <div class="ic"><div class="ic-n">30–40%</div><div class="ic-l">Fewer COD cancellations</div><div class="ic-s">Pay After Delivery, reported avg.</div></div>
+    <div class="ic"><div class="ic-n">95%</div><div class="ic-l">EDD accuracy</div><div class="ic-s">Prediction accuracy benchmark</div></div>
+    <div class="ic"><div class="ic-n">50%+</div><div class="ic-l">Anonymous traffic identified</div><div class="ic-s">Engage 360 platform average</div></div>
+    <div class="ic"><div class="ic-n">7x</div><div class="ic-l">WhatsApp campaign ROAS</div><div class="ic-s">Shiprocket-reported average</div></div>
+    <div class="ic"><div class="ic-n">10x</div><div class="ic-l">ROI on the RTO suite</div><div class="ic-s">Merchant-reported average</div></div>
+    <div class="ic"><div class="ic-n">8.5x</div><div class="ic-l">AI Calling ROAS</div><div class="ic-s">Suroskie case study, below</div></div>
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<div class="sec warm" style="padding-top:28px;">
+  <div class="stag">A Few Reference Case Studies</div>
+  <h2 class="stitle">Other brands, on some of the products discussed above.</h2>
+
+  <div class="cc-card">
+    <div class="cc-hdr">
+      <div><div class="cc-brand">Suroskie</div><div class="cc-sub">AI Calling recovered 1,037 carts at 8.5x ROAS during festive season</div></div>
+      <span class="cc-cat">Beauty &amp; Personal Care</span>
+    </div>
+    <div class="cc-body">
+      <div class="pu"><span class="pu-tag">AI Calling</span><span class="pu-tag">Checkout</span><span class="pu-tag">Engage 360</span></div>
+      <div class="co-row">
+        <div class="co"><div class="co-l">Challenge</div><div class="co-t">High CPMs and audience saturation during festive season, with rising cart abandonment</div></div>
+        <div class="co"><div class="co-l">Approach</div><div class="co-t">Meta creator campaigns, Engage 360 cart recovery, and an AI calling agent for conversion</div></div>
+      </div>
+      <div class="cm-row">
+        <div class="cm"><div class="cm-n">8.5x</div><div class="cm-l">Direct ROAS</div></div>
+        <div class="cm"><div class="cm-n">20.8%</div><div class="cm-l">Festive Revenue Growth</div></div>
+        <div class="cm"><div class="cm-n">1,037</div><div class="cm-l">Orders via AI Calling</div></div>
+        <div class="cm"><div class="cm-n">21.9%</div><div class="cm-l">Conversion Rate</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cc-card">
+    <div class="cc-hdr">
+      <div><div class="cc-brand">Ghar Soaps</div><div class="cc-sub">Anonymous identification converted festive visitors with no added paid spend</div></div>
+      <span class="cc-cat">Personal Care / Home &amp; Bath</span>
+    </div>
+    <div class="cc-body">
+      <div class="pu"><span class="pu-tag">Anonymous ID</span><span class="pu-tag">Engage 360</span><span class="pu-tag">Checkout</span></div>
+      <div class="co-row">
+        <div class="co"><div class="co-l">Challenge</div><div class="co-t">High share of anonymous website traffic going unmonetised, with no way to retarget</div></div>
+        <div class="co"><div class="co-l">Approach</div><div class="co-t">Engage 360 identified anonymous cohorts and activated them via WhatsApp campaigns and automations</div></div>
+      </div>
+      <div class="cm-row">
+        <div class="cm"><div class="cm-n">27%</div><div class="cm-l">Anon Users ID'd</div></div>
+        <div class="cm"><div class="cm-n">4x</div><div class="cm-l">Automation ROAS</div></div>
+        <div class="cm"><div class="cm-n">6x</div><div class="cm-l">Campaign ROAS</div></div>
+        <div class="cm"><div class="cm-n">₹0</div><div class="cm-l">Added Paid Spend</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cc-card">
+    <div class="cc-hdr">
+      <div><div class="cc-brand">Shesha Ayurveda</div><div class="cc-sub">22% revenue growth, with 32% anonymous identification</div></div>
+      <span class="cc-cat">Health &amp; Wellness</span>
+    </div>
+    <div class="cc-body">
+      <div class="pu"><span class="pu-tag">Shiprocket Ads</span><span class="pu-tag">Engage 360</span><span class="pu-tag">Checkout</span></div>
+      <div class="co-row">
+        <div class="co"><div class="co-l">Challenge</div><div class="co-t">Scaling efficiently during a sudden spike in visibility around festive season</div></div>
+        <div class="co"><div class="co-l">Approach</div><div class="co-t">Geo-targeted Meta ads, Engage 360 journeys, and checkout optimisation</div></div>
+      </div>
+      <div class="cm-row">
+        <div class="cm"><div class="cm-n">22%</div><div class="cm-l">Revenue Growth</div></div>
+        <div class="cm"><div class="cm-n">32%</div><div class="cm-l">Anon Users ID'd</div></div>
+        <div class="cm"><div class="cm-n">13%</div><div class="cm-l">Lower CPC</div></div>
+        <div class="cm"><div class="cm-n">6%</div><div class="cm-l">Higher AOV</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cc-card">
+    <div class="cc-hdr">
+      <div><div class="cc-brand">Chicnutrix</div><div class="cc-sub">AI Assistant drove ₹41K+ direct revenue and 6X ROAS in real-time conversations</div></div>
+      <span class="cc-cat">Health &amp; Wellness</span>
+    </div>
+    <div class="cc-body">
+      <div class="pu"><span class="pu-tag">AI Assistant</span><span class="pu-tag">Engage 360</span></div>
+      <div class="co-row">
+        <div class="co"><div class="co-l">Challenge</div><div class="co-t">High website drop-offs and limited support bandwidth during peak traffic periods</div></div>
+        <div class="co"><div class="co-l">Approach</div><div class="co-t">AI Assistant deployed to recommend products, answer queries, and convert visitors in real time</div></div>
+      </div>
+      <div class="cm-row">
+        <div class="cm"><div class="cm-n">₹41K+</div><div class="cm-l">Direct Revenue</div></div>
+        <div class="cm"><div class="cm-n">6X</div><div class="cm-l">Direct ROAS</div></div>
+        <div class="cm"><div class="cm-n">3K+</div><div class="cm-l">Queries Resolved</div></div>
+        <div class="cm"><div class="cm-n">24×7</div><div class="cm-l">Coverage</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIG -->
+<div class="sig-bg">
+  <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--tc);margin-bottom:12px;">From the Shiprocket MarTech team</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:9px;letter-spacing:-.3px;">Open to a short call to validate these observations.</h2>
+  <p style="font-size:12.5px;color:rgba(255,255,255,.42);margin-bottom:20px;line-height:1.7;max-width:480px;">We haven't spoken with Havells' team before this, and everything above is based on what's visible on havells.com today. A short call would help us understand the current setup properly &mdash; payment mix, order volume, and what's already live on sites like Winston &mdash; and turn these observations into something specific to Havells. Commercials and pricing are best discussed once there's a clearer fit.</p>
+  <div class="sig">
+    <div class="sig-name">Akanksha Tanwar</div>
+    <div class="sig-role">Shiprocket MarTech</div>
+    <div class="sig-line">📧 <a href="mailto:akanksha1@pickrr.com">akanksha1@pickrr.com</a></div>
+    <div class="sig-line">📞 <a href="tel:+918208669118" style="color:var(--tc);">+91-82086 69118</a></div>
+    <div class="sig-line">🌐 <a href="https://www.shiprocket.in/" target="_blank" style="color:var(--tc);">shiprocket.in</a></div>
+  </div>
+  <div style="margin-top:12px;font-size:10px;color:rgba(255,255,255,.15);">Shiprocket · Gurugram, Haryana · Prepared for Havells · Not yet a customer conversation · June 2026</div>
+</div>
+
+</div><!-- /tab-impact -->
+
+</div><!-- /wrap -->
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
